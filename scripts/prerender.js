@@ -114,7 +114,7 @@ function structuredData(route) {
     // Client websites have no public code, so they are described as websites.
     graph.push(
       project.github
-        ? { "@type": "SoftwareSourceCode", ...common, codeRepository: project.github, programmingLanguage: "JavaScript" }
+        ? { "@type": "SoftwareSourceCode", ...common, codeRepository: project.github, programmingLanguage: project.language || "JavaScript" }
         : { "@type": "WebSite", ...common }
     );
     graph.push({

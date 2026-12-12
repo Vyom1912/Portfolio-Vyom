@@ -5,7 +5,7 @@ import StackChips from "../components/StackChips.jsx";
 import { asset } from "../components/util.js";
 
 // Unlisted page with every project from content/projects.json.
-// It is not linked anywhere, is kept out of the sitemap and is marked noindex.
+// Only a quiet footer link points here; it is kept out of the sitemap and is marked noindex.
 export default function Archive() {
   const [all, setAll] = useState(null);
   const [category, setCategory] = useState("All");
@@ -34,7 +34,7 @@ export default function Archive() {
   return (
     <Page path="/archive">
       <section className="wrap page-head">
-        <p className="label">Archive · not listed on the site</p>
+        <p className="label">Archive</p>
         <h1>Every project</h1>
         <p className="lede">
           All {all ? all.length : ""} projects I have built, from full stack apps to small JavaScript exercises and design

@@ -96,8 +96,62 @@ data.projects.push({
   },
 });
 
+// HandleMyDesk is my own product, kept in its own repo, so it is added here by hand.
+data.projects.push({
+  "id": 36,
+  "slug": "handlemydesk",
+  "title": "HandleMyDesk",
+  "subtitle": "An Office Workspace for Projects, Tasks, Clients and Team Chat",
+  "category": "Full Stack Product",
+  "level": "Advanced",
+  "featured": true,
+  "techStack": [
+    "React 19",
+    "TypeScript",
+    "Node.js",
+    "Express 5",
+    "SQLite",
+    "PostgreSQL",
+    "JWT",
+    "bcrypt",
+    "Tailwind CSS",
+    "Vite",
+    "Vitest",
+    "Supertest",
+    "Web Push"
+  ],
+  "portfolio": {
+    "shortDescription": "An office workspace with projects, tasks, a Kanban board, clients, team chat and direct messages, live updates and phone notifications, and many offices on one installation.",
+    "description": [
+      "A full stack office workspace built solo with React 19, TypeScript and Express 5. Each project opens into its own workspace (overview, tasks, board, calendar, milestones, deliverables, files, notes, links, chat, team, activity), around a home page, My tasks, clients, team profiles and direct messages with file sharing.",
+      "One installation serves many offices, each with its own data, branding and sign-in link, plus an owner console. Live updates over Server-Sent Events, Web Push notifications, revocable JWT sessions, OpenID Connect sign-on, SQLite with versioned migrations and backups, an optional Postgres copy on Neon, and about 100 Vitest and Supertest tests."
+    ],
+    "highlights": [
+      "Project workspace with tasks, Kanban board, calendar, milestones and chat",
+      "Many offices per installation with an owner console",
+      "Live updates (Server-Sent Events) and phone push notifications",
+      "Revocable JWT sessions, roles, OpenID Connect sign-on",
+      "SQLite with migrations and backups; optional Postgres copy",
+      "About 100 API and workflow tests",
+      "Public demo office that resets itself"
+    ]
+  },
+  "resume": {
+    "heading": "HandleMyDesk - Office Workspace | React, TypeScript, Express, SQLite",
+    "points": [
+      "Designed and built a full stack office workspace on my own: per-project workspaces with tasks, Kanban board, calendar, milestones, files and chat, plus clients, team profiles and direct messages with file sharing.",
+      "Built multi-office support with an owner console, live updates over Server-Sent Events, Web Push notifications, revocable JWT sessions, OpenID Connect sign-on, versioned SQLite migrations with automatic backups, and about 100 Vitest and Supertest tests."
+    ]
+  },
+  "links": {
+    "demo": "https://handlemydesk.vercel.app/?demo=1",
+    "github": "https://github.com/Vyom1912/HandleMyDesk",
+    "screenshot": "images/captured/handlemydesk/project.png"
+  }
+});
+
 // Screenshots captured from the live sites (content/images/captured/<folder>).
-const capturedFolders = { "publishpro-blogging-platform": "publishpro", "url-shortener": "url-shortener", foodzing: "foodzing", "rakhi-store": "rakhi-store", "makewell-agri-equipments": "makewell" };
+const capturedFolders = { "publishpro-blogging-platform": "publishpro", "url-shortener": "url-shortener", foodzing: "foodzing", "rakhi-store": "rakhi-store", "makewell-agri-equipments": "makewell", handlemydesk: "handlemydesk" };
 for (const p of data.projects) {
   const folder = capturedFolders[p.slug];
   const dir = folder && path.join(out, "images", "captured", folder);

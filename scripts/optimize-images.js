@@ -106,7 +106,7 @@ console.log("images done");
 // Trimmed project list for the unlisted /archive page (loaded on demand, not in the main bundle).
 // Client websites: show the live site, never a code link.
 const clientSites = { "rakhi-store": "https://vyom1912.github.io/A-Rakhi-Store/", "makewell-agri-equipments": "https://www.makewellagriequipments.com/" };
-const onSite = { "publishpro-blogging-platform": "publishpro", "url-shortener": "url-shortener", foodzing: "foodzing", "rakhi-store": "rakhi-store", "makewell-agri-equipments": "makewell" };
+const onSite = { "publishpro-blogging-platform": "publishpro", "url-shortener": "url-shortener", foodzing: "foodzing", "rakhi-store": "rakhi-store", "makewell-agri-equipments": "makewell", handlemydesk: "handlemydesk" };
 const slim = archive.projects.map((p) => ({
   slug: p.slug,
   title: p.title,

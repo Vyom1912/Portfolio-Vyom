@@ -39,7 +39,16 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap footer-base">
-        <span suppressHydrationWarning>© {new Date().getFullYear()} {person.name}</span>
+        <span className="footer-base-left">
+          <span suppressHydrationWarning>© {new Date().getFullYear()} {person.name}</span>
+          {/* Quiet way into the unlisted archive of every project; nofollow keeps it out of search. */}
+          <Link className="footer-archive" to="/archive/" rel="nofollow" onClick={go("/archive/")} title="Every project I have built">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+              <path d="M3.5 5h17v4h-17zM5 9v10h14V9M10 13h4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Archive
+          </Link>
+        </span>
         <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
           Back to top
         </a>

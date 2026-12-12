@@ -668,5 +668,32 @@
   "github": "",
   "thumb": "images/archive/makewell-agri-equipments.webp",
   "page": "/work/makewell"
+ },
+ {
+  "slug": "handlemydesk",
+  "title": "HandleMyDesk",
+  "subtitle": "An Office Workspace for Projects, Tasks, Clients and Team Chat",
+  "category": "Full Stack Product",
+  "level": "Advanced",
+  "summary": "An office workspace with projects, tasks, a Kanban board, clients, team chat and direct messages, live updates and phone notifications, and many offices on one installation.",
+  "stack": [
+   "React 19",
+   "TypeScript",
+   "Node.js",
+   "Express 5",
+   "SQLite",
+   "PostgreSQL",
+   "JWT",
+   "bcrypt",
+   "Tailwind CSS",
+   "Vite",
+   "Vitest",
+   "Supertest",
+   "Web Push"
+  ],
+  "demo": "https://handlemydesk.vercel.app/?demo=1",
+  "github": "https://github.com/Vyom1912/HandleMyDesk",
+  "thumb": "images/archive/handlemydesk.webp",
+  "page": "/work/handlemydesk"
  }
 ]

@@ -3,6 +3,7 @@ import ProjectRow from "../components/ProjectRow.jsx";
 import { person, projects } from "../data/site.js";
 
 export default function Work() {
+  const product = projects.filter((p) => p.type === "product");
   const fullstack = projects.filter((p) => p.type === "fullstack");
   const client = projects.filter((p) => p.type === "client");
 
@@ -12,17 +13,26 @@ export default function Work() {
         <p className="label">Work</p>
         <h1>Selected projects</h1>
         <p className="lede">
-          A short list on purpose: websites I made for real businesses, and full stack apps where I built both the
-          interface and the data behind it.
+          A short list on purpose: my own product, websites I made for real businesses, and full stack apps where I
+          built both the interface and the data behind it.
         </p>
       </section>
 
       <section className="wrap section tight">
         <div className="section-head">
+          <h2>My product</h2>
+        </div>
+        {product.map((p, i) => (
+          <ProjectRow key={p.slug} project={p} number={i + 1} />
+        ))}
+      </section>
+
+      <section className="wrap section">
+        <div className="section-head">
           <h2>Client websites</h2>
         </div>
         {client.map((p, i) => (
-          <ProjectRow key={p.slug} project={p} number={i + 1} flip={i % 2 === 1} />
+          <ProjectRow key={p.slug} project={p} number={product.length + i + 1} flip={i % 2 === 1} />
         ))}
       </section>
 
@@ -31,7 +41,7 @@ export default function Work() {
           <h2>Full stack projects</h2>
         </div>
         {fullstack.map((p, i) => (
-          <ProjectRow key={p.slug} project={p} number={client.length + i + 1} flip={i % 2 === 1} />
+          <ProjectRow key={p.slug} project={p} number={product.length + client.length + i + 1} flip={i % 2 === 1} />
         ))}
       </section>
 

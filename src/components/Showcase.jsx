@@ -185,18 +185,21 @@ export default function Showcase({ project }) {
       <div className="showcase-top">
         <p className="showcase-kicker">
           <span className={`kicker-dot ${live ? "on" : ""}`} aria-hidden="true" />
-          {live ? "Live site, running in the page" : "Screens from the live site"}
+          {live ? "Live site, running in the page" : project.screensFrom || "Screens from the live site"}
         </p>
         <div className="showcase-controls">
-          <Segmented
-            label="View"
-            value={mode}
-            onChange={changeMode}
-            options={[
-              ["screens", "Screens", "image"],
-              ["live", "Live demo", "globe"],
-            ]}
-          />
+          {/* Apps that refuse to be framed (or need a sign-in) set embed: false and show screenshots only. */}
+          {project.embed !== false && (
+            <Segmented
+              label="View"
+              value={mode}
+              onChange={changeMode}
+              options={[
+                ["screens", "Screens", "image"],
+                ["live", "Live demo", "globe"],
+              ]}
+            />
+          )}
           <Segmented
             label="Device"
             value={device}
@@ -264,7 +267,7 @@ export default function Showcase({ project }) {
                       </span>
                       <span className="address">
                         <Icon name="lock" size={12} />
-                        <span>{step.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                        <span>{step.url.replace(/^https?:\/\//, "").replace(/\?demo=1$/, "").replace(/\/$/, "")}</span>
                       </span>
                       {live ? (
                         <button type="button" className="bar-btn" onClick={() => setReload((r) => r + 1)} aria-label="Reload the live demo">
@@ -306,15 +309,24 @@ export default function Showcase({ project }) {
                 <Icon name="prev" size={18} />
               </button>
               <div className={`dots ${live ? "is-locked" : ""}`} role="group" aria-label="Choose a screen">
-                {groups.map((g, gi) => (
-                  <span key={g.feature} className={`dot-group ${gi === group ? "on" : ""}`}>
-                    {steps.map((s, i) =>
-                      s.group === gi ? (
-                        <button key={i} type="button" className={i === index ? "on" : ""} aria-label={`Screen ${i + 1}: ${s.title} (${g.feature})`} aria-current={i === index} onClick={() => setIndex(i)} disabled={live} />
-                      ) : null
-                    )}
-                  </span>
-                ))}
+                {groups.map((g, gi) => {
+                  // With many screens, other features shrink to one dot that opens their first screen
+                  const collapsed = steps.length > 16 && gi !== group;
+                  const first = steps.findIndex((s) => s.group === gi);
+                  return (
+                    <span key={g.feature} className={`dot-group ${gi === group ? "on" : ""}`}>
+                      {collapsed ? (
+                        <button type="button" aria-label={`${g.feature}: ${steps[first].title} and ${g.screens.length - 1} more`} onClick={() => setIndex(first)} disabled={live} />
+                      ) : (
+                        steps.map((s, i) =>
+                          s.group === gi ? (
+                            <button key={i} type="button" className={i === index ? "on" : ""} aria-label={`Screen ${i + 1}: ${s.title} (${g.feature})`} aria-current={i === index} onClick={() => setIndex(i)} disabled={live} />
+                          ) : null
+                        )
+                      )}
+                    </span>
+                  );
+                })}
               </div>
               <span className="stage-count" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}

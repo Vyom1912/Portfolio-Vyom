@@ -23,7 +23,7 @@ Each project page has a "See it in action" block. Screens are grouped by feature
 1. Add the screen to `showcase` first (step 3), then run `npm run capture -- <folder>` to take both screenshots from the live site. Or save two PNGs by hand in `content/images/captured/<folder>/`:
    - `<name>.png`: desktop, 1440×900
    - `mobile-<name>.png`: phone, 390×844 (or 780×1688 at 2x)
-   Folders: `publishpro`, `url-shortener`, `foodzing`, `rakhi-store`, `makewell`.
+   Folders: `handlemydesk`, `publishpro`, `url-shortener`, `foodzing`, `rakhi-store`, `makewell`.
 2. Run `npm run images`. It creates `public/images/gallery/<folder>-<name>.webp` and `<folder>-mobile-<name>.webp`.
 3. Add the screen to a feature in that project's `showcase` list in `src/data/site.js` (or add a new feature):
    ```js
@@ -52,7 +52,7 @@ The originals of my photos are in `content/images/photos/`. `npm run images` cro
 
 ## The unlisted archive page
 
-`/archive/` (for example `https://vyom1912.github.io/Portfolio-Vyom/archive/`) lists every project in `projects.json`, with search and category filters. It isn't linked anywhere on the site, it's left out of the sitemap and it's marked noindex, so search engines skip it. It is **not password protected**: anyone who has the link can open it.
+`/archive/` (for example `https://vyom1912.github.io/Portfolio-Vyom/archive/`) lists every project in `projects.json`, with search and category filters. The only link to it is a small "Archive" link in the footer (marked nofollow); it's left out of the sitemap and it's marked noindex, so search engines skip it. It is **not password protected**: anyone who has the link can open it.
 
 ## Showing another project on the site
 
@@ -60,6 +60,21 @@ The originals of my photos are in `content/images/photos/`. `npm run images` cro
 2. Add an entry to `projects` in `src/data/site.js` (title, summary, body, features, stack, links).
 3. Add its screenshot to `scripts/optimize-images.js` and run `npm run images`.
 4. Run `npm run build` and check the new page under `/work/<slug>/`.
+
+## HandleMyDesk screens
+
+`npm run capture` skips HandleMyDesk (`captureManually`), because several of its screens open search, dialogs or admin tabs. Its screens come from the demo office, never from a real office:
+
+1. In `HandleMyDesk/`, start it with an empty data folder and the demo office on:
+   `DATA_DIR=<empty temp folder> BACKUP_DIR=<same>/backups SEED_DEMO=true DEMO_OFFICE=true npm run dev`
+   (there must be no `.env` with a `DATABASE_URL`, or it would load real data).
+2. Open `http://localhost:5173/?demo=1` and take 1440×900 and 390×844 (2x) screenshots of every screen listed in its `showcase` in `src/data/site.js` (the `url` of each screen shows the page). Hide the "Demo office" note at the bottom with its × first. Save them as `content/images/captured/handlemydesk/<name>.png` and `mobile-<name>.png`.
+3. The owner console screens: sign in as `owner@handlemydesk.internal` / `handlemydesk123` (development only).
+4. `npm run images`, then `npm run build`.
+
+The live demo on the project page opens `https://handlemydesk.vercel.app/...?demo=1` in a frame. It works only once the live server has `DEMO_OFFICE=true` and HandleMyDesk allows `https://vyom1912.github.io` in `frame-ancestors` (see HandleMyDesk's DEPLOY.md).
+
+`HandleMyDesk/` is ignored by this repo's git: it has its own repo, secrets and databases.
 
 ## Monthly update
 
@@ -72,11 +87,12 @@ The site has details that go stale: client sites change, and the internship keep
    ```
    `npm run capture` reads the screens and URLs from `showcase`, so a new screen only needs its entry there. Check the PNGs in `content/images/captured/<folder>/` before building (no pop-ups, nothing half-loaded). If a site adds a new pop-up, add a line for it to `beforeLoad` in `scripts/capture.js`.
 2. **Same project, new features?** Update its `summary`, `body`, `features` and `stack` in `src/data/site.js`, and the matching entry in `content/projects.json` and `scripts/build-archive.cjs` (they feed the archive page and the resume bullets). Numbers like "121 models" appear in the summary, body, features and screen texts.
-3. **Internship.** Update `experience[0]` in `src/data/site.js` (summary, points, stack). Keep client and project names out (company policy): describe work by industry and by stack only. If the job title or dates change, also check the hero "Now" line (`src/components/Hero.jsx`), the first paragraph of `src/pages/About.jsx` and the `/about` description in `pages` (`src/data/site.js`).
-4. **New tools learned?** Add them to `skills` in `src/data/site.js` and, if worth it, to `knowsAbout` in `scripts/prerender.js`. Tools without a logo in `src/components/TechIcon.jsx` show a plain box; add the Simple Icons logo there.
-5. **Proof (optional, real data only).** Each project in `src/data/site.js` can take `results` (measured scores with their source and date, e.g. from pagespeed.web.dev) and `quote` (a client's own words, with their permission); `person` can take `availability` and `codingProfiles`. Empty ones stay hidden. Re-measure `results` each month and update the date, or remove them; never keep old numbers under a new date.
-6. **Resume.** Update the PDF (`public/files/Vyom-Patel-Resume.pdf`) so it matches the site.
-7. `npm run build`, check `/`, `/about/` and the changed `/work/<slug>/` pages with `npm run preview`, then `npm run deploy`.
+3. **HandleMyDesk.** New features since last month? Check `git log` in `HandleMyDesk/`, update its entry in `src/data/site.js` (and `content/projects.json` / `scripts/build-archive.cjs`), and retake its screens as described above.
+4. **Internship.** Update `experience[0]` in `src/data/site.js` (summary, points, stack). Keep client and project names out (company policy): describe work by industry and by stack only. If the job title or dates change, also check the hero "Now" line (`src/components/Hero.jsx`), the first paragraph of `src/pages/About.jsx` and the `/about` description in `pages` (`src/data/site.js`).
+5. **New tools learned?** Add them to `skills` in `src/data/site.js` and, if worth it, to `knowsAbout` in `scripts/prerender.js`. Tools without a logo in `src/components/TechIcon.jsx` show a plain box; add the Simple Icons logo there.
+6. **Proof (optional, real data only).** Each project in `src/data/site.js` can take `results` (measured scores with their source and date, e.g. from pagespeed.web.dev) and `quote` (a client's own words, with their permission); `person` can take `availability` and `codingProfiles`. Empty ones stay hidden. Re-measure `results` each month and update the date, or remove them; never keep old numbers under a new date.
+7. **Resume.** Update the PDF (`public/files/Vyom-Patel-Resume.pdf`) so it matches the site.
+8. `npm run build`, check `/`, `/about/` and the changed `/work/<slug>/` pages with `npm run preview`, then `npm run deploy`.
 
 ## Rebuilding this archive
 

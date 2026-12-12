@@ -28,6 +28,8 @@ const wanted = process.argv.slice(2);
 const folders = fs.readdirSync("content/images/captured");
 const jobs = [];
 for (const p of projects) {
+  // Projects whose screens need clicks or a sign-in (captureManually) are taken by hand; see content/README.md.
+  if (p.captureManually) continue;
   for (const screen of (p.showcase || []).flatMap((f) => f.screens)) {
     // "images/gallery/url-shortener-stats.webp" -> folder "url-shortener", name "stats"
     const base = path.basename(screen.desktop, ".webp");

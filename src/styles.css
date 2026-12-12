@@ -1148,6 +1148,23 @@ a {
 .footer-base a {
   color: var(--muted);
 }
+.footer-base-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+.footer-archive {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.footer-archive:hover,
+.footer-archive:focus-visible {
+  opacity: 1;
+}
 
 /* Reveal on scroll (only when JS runs) */
 .js .reveal {

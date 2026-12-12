@@ -71,7 +71,7 @@ export default function MoreProjects({ current }) {
                 {i === 0 && <span className="more-tag">Up next</span>}
               </span>
               <span className="more-meta">
-                <span className="more-type">{p.type === "client" ? "Client website" : "Full stack"}</span>
+                <span className="more-type">{{ client: "Client website", product: "My product" }[p.type] || "Full stack"}</span>
                 <span className="more-name">{p.title}</span>
                 <span className="more-kind">{p.kind}</span>
               </span>

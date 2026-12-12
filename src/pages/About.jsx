@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Page from "../components/Page.jsx";
 import PhotoStack from "../components/PhotoStack.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -28,6 +29,11 @@ export default function About() {
               and I have used Firebase, MySQL and Tailwind CSS. I like owning a feature end to end: the schema, the API, and the screen on top of it. In my
               own projects I have spent the most time on authentication (access and refresh tokens, revocable sessions,
               email verification and password reset) and on keeping pages light on mobile.
+            </p>
+            <p>
+              On my own I built{" "}
+              <Link className="link" to="/work/handlemydesk/">HandleMyDesk</Link>, an office workspace for projects,
+              tasks, clients and team chat, with live updates, phone notifications and many offices on one installation.
             </p>
             <p>
               I have also built websites for real businesses. For{" "}

@@ -14,8 +14,20 @@ export default function Home() {
 
       <section className="wrap section">
         <div className="section-head">
-          <h2>Client websites</h2>
+          <h2>My product</h2>
           <Link className="link" to="/work/">All projects</Link>
+        </div>
+        <p className="section-intro">An app I designed, built and run myself, from the database to the phone screen.</p>
+        {projects
+          .filter((p) => p.type === "product")
+          .map((p, i) => (
+            <ProjectRow key={p.slug} project={p} number={i + 1} />
+          ))}
+      </section>
+
+      <section className="wrap section">
+        <div className="section-head">
+          <h2>Client websites</h2>
         </div>
         <p className="section-intro">Live websites I built and host for real businesses.</p>
         <div className="client-grid">
