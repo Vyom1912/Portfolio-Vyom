@@ -6,7 +6,8 @@ import { person, photos } from "../data/site.js";
 const facts = [
   ["Now", "Web developer intern at Blue Nova Tech"],
   ["Studying", "M.E. Computer Engineering, LDRP-ITR"],
-  ["Stack", "React, Node.js, Express, MongoDB, PostgreSQL"],
+  ["Stack", "React, TypeScript, Node.js, Express"],
+  ["Data", "MongoDB, PostgreSQL, SQLite"],
   ["Based in", "Himatnagar, Gujarat"],
   ...(person.availability ? [["Available", person.availability]] : []),
 ];
@@ -27,10 +28,15 @@ export default function Hero() {
         <h1 className="hero-name">
           <span className="line"><span>Vyom Patel</span></span>
         </h1>
-        <p className="hero-role">I build full stack web apps with React, Node.js, Express and MongoDB.</p>
+        <p className="hero-role">I build full stack web apps with React, TypeScript, Node.js and Express.</p>
         <p className="hero-text">
           The parts I care about most are the ones people don't see: sign-in that is hard to abuse, APIs that send only
           what a page needs, and layouts that still hold up on a small phone.
+        </p>
+        <p className="hero-latest">
+          <span className="label">Latest</span>
+          <Link className="link" to="/work/handlemydesk/">HandleMyDesk</Link>, an office workspace I built on my own.{" "}
+          <a className="link" href="https://handlemydesk.vercel.app/?demo=1" target="_blank" rel="noopener">Try the demo</a>, no account needed.
         </p>
         <div className="actions">
           <Link className="btn btn-solid" to="/work/">See my work</Link>

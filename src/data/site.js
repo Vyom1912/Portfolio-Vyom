@@ -344,7 +344,7 @@ export const projects = [
     body: [
       "HandleMyDesk is meant to stay open all day in an office, on a desktop, a tablet or a phone. Projects are listed in the sidebar, and each one opens into its own workspace: overview, tasks, board, calendar, milestones, deliverables, files, notes, links, chat, team, activity and settings, plus a client summary to print or save as a PDF. Around that sit a home page for the day, My tasks, notifications, quick search, a client directory, a team directory with profiles, and direct messages with file sharing.",
       "One installation serves many offices. Each office only ever sees its own people and work, sets its own logo and colour, and gets its own sign-in link. The owner of the installation has a separate console to add, pause or open an office and to answer problem reports. Inside an office there are three roles (admin, project manager, member). Admins add people with a temporary password that each person replaces at first sign-in, and offices can also sign in through their company's identity provider with OpenID Connect.",
-      "The server is Express 5 with TypeScript, about 100 API endpoints, on SQLite through Node's built-in node:sqlite. Changes reach everyone's screen live over a Server-Sent Events stream, and the app can be installed on a phone and send push notifications through Web Push. Schema changes run as versioned migrations with a backup taken before each one, plus daily backups. On hosts without a disk, a copy of the data is kept in Postgres on Neon and loaded back at start-up. About 100 Vitest and Supertest tests cover the API and the main workflows.",
+      "The server is Express 5 with TypeScript, about 110 API endpoints, on SQLite through Node's built-in node:sqlite. Changes reach everyone's screen live over a Server-Sent Events stream, and the app can be installed on a phone and send push notifications through Web Push. Schema changes run as versioned migrations with a backup taken before each one, plus daily backups. On hosts without a disk, a copy of the data is kept in Postgres on Neon and loaded back at start-up. 109 Vitest and Supertest tests cover the API and the main workflows.",
       "Anyone can try it: the live demo opens a separate demo office as its administrator, with no account needed. It runs on the same code as real offices, with uploads turned off, and goes back to its sample data every six hours.",
     ],
     features: [
@@ -378,6 +378,62 @@ export const projects = [
       "Vercel",
       "Render",
     ],
+    // "How it's built": the path of one request, top to bottom (from the HandleMyDesk source).
+    build: [
+      {
+        layer: "Browser",
+        name: "React 19 app",
+        text: "Installable on phones. Keeps one sign-in per tab and listens on a live stream for changes.",
+      },
+      {
+        layer: "Gate",
+        name: "Express 5 API",
+        text: "helmet headers, a strict Content Security Policy, rate limits on sign-in, and a JWT check on every request.",
+      },
+      {
+        layer: "Office",
+        name: "Request runs inside one office",
+        text: "AsyncLocalStorage carries the office through the whole request, so every query goes to that office alone.",
+      },
+      {
+        layer: "Data",
+        name: "One SQLite file per office",
+        text: "Each office has its own database, uploads and backups, read and written through Node's built-in node:sqlite.",
+      },
+      {
+        layer: "Copy",
+        name: "Postgres on Neon",
+        text: "On hosts without a disk, every change is copied to Postgres about a second later and loaded back at start-up.",
+      },
+    ],
+    buildNote: "Changes go back out over Server-Sent Events to everyone in the same office, and as Web Push to phones that are closed.",
+    // "Problems I had to solve": real problems from building it, each with what I did.
+    problems: [
+      {
+        title: "Keeping offices apart",
+        text: "Many companies share one server, so a missing filter in one query could show one office another's work. Instead of adding an office column to every table, each office gets its own SQLite file, and the request's office is fixed when it comes in. Live streams are keyed by office and person, because the same user id can exist in two offices. In strict mode, any data access that doesn't know its office is refused, and tests check that it is.",
+      },
+      {
+        title: "A server that forgets everything on restart",
+        text: "Render's free plan has no disk, so each deploy started with an empty folder. The server still works on its local SQLite files, but copies every changed row and file to Postgres, rebuilds the folder from there when it starts empty, and sends the last changes when it is told to shut down. If the local folder holds data from a different installation, it refuses to start rather than overwrite the copy.",
+      },
+      {
+        title: "Signing someone out everywhere, right now",
+        text: "A JWT stays valid until it expires, and an open live stream never asks again. Each account has a session version: changing a password or pressing Sign out everywhere bumps it, which rejects every older token and closes that person's open streams. Tabs with a valid session reconnect on their own.",
+      },
+    ],
+    // Shown in the side panel, under its own label.
+    results: {
+      label: "Tests",
+      source: "Vitest and Supertest suite in the repository",
+      verb: "all passing,",
+      measured: "Dec 2026",
+      items: [
+        ["Automated tests", "109"],
+        ["Test files", "10"],
+        ["API endpoints", "about 110"],
+      ],
+    },
     language: "TypeScript",
     github: "https://github.com/Vyom1912/HandleMyDesk",
     live: "https://handlemydesk.vercel.app/?demo=1",
@@ -963,12 +1019,22 @@ export const experience = [
   },
 ];
 
+// "Now" on the About page: what I am doing at the moment. Change the date whenever you edit it;
+// leave items empty to hide the section. Good things to add: what you are learning, what you build next.
+export const now = {
+  updated: "Dec 2026",
+  items: [
+    "Adding to HandleMyDesk and keeping its live demo running.",
+    "Finishing my M.E. in Computer Engineering at LDRP-ITR, due in 2027.",
+  ],
+};
+
 export const education = [
   {
     degree: "M.E. in Computer Engineering",
     school: "LDRP Institute of Technology and Research",
     when: "2025 to 2027",
-    note: "CGPA 9.32 up to semester 2, in progress",
+    note: "CGPA 9.15, in progress",
   },
   {
     degree: "B.E. in Computer Engineering",
@@ -978,7 +1044,7 @@ export const education = [
   },
 ];
 
-// Grouped by what the projects on this site and the Blue Nova Tech internship actually use.
+// Grouped by what the projects on this site (HandleMyDesk included) and the Blue Nova Tech internship actually use.
 export const skills = [
   {
     group: "Frontend",
@@ -986,6 +1052,7 @@ export const skills = [
       "React",
       "React Router",
       "JavaScript (ES6+)",
+      "TypeScript",
       "HTML5",
       "CSS",
       "Tailwind CSS",
@@ -994,7 +1061,16 @@ export const skills = [
   },
   {
     group: "Backend",
-    items: ["Node.js", "Express", "REST APIs", "EJS", "Zod"],
+    items: [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "REST APIs",
+      "Server-Sent Events",
+      "Web Push",
+      "EJS",
+      "Zod",
+    ],
   },
   {
     group: "Auth and security",
@@ -1014,6 +1090,7 @@ export const skills = [
       "MongoDB",
       "Mongoose",
       "PostgreSQL",
+      "SQLite",
       "MySQL",
       "Prisma",
       "Drizzle ORM",
@@ -1034,6 +1111,7 @@ export const skills = [
     group: "Testing, tools and hosting",
     items: [
       "Vitest",
+      "Supertest",
       "Git",
       "GitHub",
       "Postman",
@@ -1052,7 +1130,7 @@ export const pages = {
   "/": {
     title: "Vyom Patel (Vyom1912) | Full Stack Developer, Himatnagar",
     description:
-      "Vyom Patel is a full stack developer from Himatnagar, Gujarat, building websites and web apps with React, Node.js and MongoDB. Projects, resume, contact.",
+      "Vyom Patel is a full stack developer from Himatnagar, Gujarat, building web apps with React, TypeScript, Node.js, MongoDB and SQLite. Projects, resume.",
   },
   "/work": {
     title: "Work by Vyom Patel | HandleMyDesk, Client Websites, Full Stack Apps",
@@ -1062,7 +1140,7 @@ export const pages = {
   "/about": {
     title: "About Vyom Patel | Web Developer from Himatnagar, Gujarat",
     description:
-      "About Vyom Patel from Himatnagar, Gujarat: web developer intern at Blue Nova Tech, M.E. Computer Engineering student at LDRP-ITR, React and Node.js.",
+      "About Vyom Patel from Himatnagar, Gujarat: web developer intern at Blue Nova Tech, M.E. student at LDRP-ITR, React, TypeScript and Node.js.",
   },
   "/contact": {
     title: "Contact Vyom Patel | Web Developer in Himatnagar, Gujarat",

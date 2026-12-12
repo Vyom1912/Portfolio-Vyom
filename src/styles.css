@@ -417,9 +417,23 @@ a {
   color: var(--ink-2);
   max-width: 52ch;
 }
+/* One line pointing at the newest project; the accent rule ties it to the closing block */
+.hero-latest {
+  max-width: 52ch;
+  margin: 0 0 1.4em;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+.hero-latest .label {
+  display: block;
+  margin-bottom: 2px;
+}
 .js .hero-kicker,
 .js .hero-role,
 .js .hero-text,
+.js .hero-latest,
 .js .hero-copy .actions,
 .js .hero-links {
   animation: fade-up 0.8s var(--ease) both;
@@ -429,6 +443,9 @@ a {
 }
 .js .hero-text {
   animation-delay: 0.45s;
+}
+.js .hero-latest {
+  animation-delay: 0.5s;
 }
 .js .hero-copy .actions {
   animation-delay: 0.55s;
@@ -919,6 +936,93 @@ a {
   background: var(--accent);
 }
 
+
+/* "How it's built": one request's path, left to right on wide screens, top to bottom on phones */
+.build-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0 24px;
+}
+.build-step {
+  position: relative;
+  padding-top: 22px;
+  border-top: 1.5px solid var(--line-strong);
+}
+.build-step::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+.build-step h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+.build-step .small {
+  margin: 0;
+  color: var(--ink-2);
+}
+.build-note {
+  max-width: 62ch;
+  margin: 32px 0 0;
+  color: var(--ink-2);
+}
+
+/* About: "Now" */
+.now-list {
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+
+/* "Problems I had to solve": title on the left, story on the right, ruled rows */
+.problem {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px 48px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.problem:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.problem h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.problem p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .build-flow {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-left: 1.5px solid var(--line-strong);
+    margin-left: 4px;
+  }
+  .build-step {
+    border-top: 0;
+    padding: 0 0 22px 22px;
+  }
+  .build-step:last-child {
+    padding-bottom: 0;
+  }
+  .build-step::before {
+    top: 4px;
+    left: -5px;
+  }
+  .problem {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* About */
 .about-top {

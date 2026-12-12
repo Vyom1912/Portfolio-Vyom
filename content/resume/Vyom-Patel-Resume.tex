@@ -1,0 +1,142 @@
+% Resume of Vyom Patel
+% Compile in Overleaf with pdfLaTeX (Menu > Compiler > pdfLaTeX). Every package is in TeX Live.
+% Keep it to one page: if it spills over, cut a project bullet before shrinking the margins.
+% After compiling, save the PDF as public/files/Vyom-Patel-Resume.pdf and content/Vyom-Patel-Resume.pdf.
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}                 % readable serif body text
+\usepackage[scaled=0.92]{helvet}     % sans for headings
+\usepackage[a4paper,top=1.3cm,bottom=1.3cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage[hidelinks,pdftitle={Vyom Patel - Resume},pdfauthor={Vyom Patel}]{hyperref}
+
+\definecolor{accent}{HTML}{7A1F1F}   % the portfolio's maroon
+\definecolor{muted}{HTML}{555555}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.05}
+
+% Section headings: small caps sans, a thin rule underneath
+\titleformat{\section}{\sffamily\bfseries\large\color{accent}}{}{0pt}{}[\vspace{-6pt}\color{accent}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,parsep=0pt,topsep=2pt,label={\color{accent}\textbullet}}
+
+% \entry{Title}{Right side (dates)}{Second line (place, stack)}
+\newcommand{\entry}[3]{%
+  \textbf{#1}\hfill{\small\color{muted}#2}\\
+  {\small\color{muted}#3}\par
+}
+% \project{Name}{Stack}{link text}{url}
+\newcommand{\project}[4]{%
+  \textbf{#1}\ {\small\color{muted}| #2}\hfill{\small\href{#4}{#3}}\par
+}
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\sffamily\bfseries\fontsize{22}{24}\selectfont Vyom Patel}\\[3pt]
+  {\sffamily Full Stack Developer \,·\, React, TypeScript, Node.js, Express}\\[3pt]
+  \small
+  Himatnagar, Gujarat, India \,·\,
+  \href{mailto:vyom1912@gmail.com}{vyom1912@gmail.com} \,·\,
+  % Add your phone number here if you want it on the resume, e.g.  +91 98XXX XXXXX \,·\,
+  \href{https://vyom1912.github.io/Portfolio-Vyom/}{vyom1912.github.io/Portfolio-Vyom}\\
+  \href{https://github.com/Vyom1912}{github.com/Vyom1912} \,·\,
+  \href{https://www.linkedin.com/in/vyom1912/}{linkedin.com/in/vyom1912}
+\end{center}
+
+% ---------- Summary ----------
+\section{Summary}
+Full stack developer and M.E. Computer Engineering student, currently a web developer intern at Blue Nova Tech.
+I built and run HandleMyDesk, a multi-office workspace app in TypeScript, and live websites for real businesses.
+Most of my time goes into authentication, APIs that send only what a page needs, and pages that stay fast on phones.
+
+% ---------- Experience ----------
+\section{Experience}
+\entry{Web Developer Intern, Blue Nova Tech}{Sep 2026 -- Present}{React, Node.js, Express, PostgreSQL, Prisma, MongoDB, Tailwind CSS, Vitest}
+\begin{itemize}
+  \item Built responsive multi-page websites for clients in manufacturing, hardware, lighting, bathroom fittings,
+        elevators, healthcare and agriculture with React, React Router and Vite; seven client sites and the company site so far.
+  \item Made them fast and findable: prerendered pages, per-page meta tags and share images, JSON-LD structured data,
+        sitemaps and resized WebP images, checked with Lighthouse on desktop and mobile.
+  \item Built product catalogues, enquiry forms that send to WhatsApp or email, and an appointment booking flow with its own API for a healthcare client.
+  \item Work on full stack apps: React front ends and Node.js APIs with Prisma or Drizzle on PostgreSQL, or Express with
+        MongoDB, Zod validation, Google sign-in, email codes, TOTP two-factor authentication, JWT cookies and rate limiting; API tests with Vitest.
+\end{itemize}
+\vspace{3pt}
+\entry{React.js Developer Intern, The One Web Technology}{Jan 2024 -- Apr 2024}{Vadodara \,·\, React, Firebase}
+\begin{itemize}
+  \item Built FoodZing, a responsive food ordering app with Firebase Authentication, Realtime Database, a category-filtered menu and a live cart.
+  \item Split the UI into reusable components and fixed the layout and performance issues found in cross-browser testing.
+\end{itemize}
+
+% ---------- Projects ----------
+\section{Projects}
+\project{HandleMyDesk -- Office Workspace}{React 19, TypeScript, Express 5, SQLite, PostgreSQL, Web Push}{Live demo}{https://handlemydesk.vercel.app/?demo=1}
+\begin{itemize}
+  \item Designed and built it on my own: per-project workspaces with tasks, Kanban board, calendar, milestones,
+        deliverables, files, notes and chat, plus clients, team profiles and direct messages; about 110 API endpoints.
+  \item Many offices on one installation, each with its own SQLite database, branding and sign-in link, and an owner console;
+        live updates over Server-Sent Events and phone notifications through Web Push.
+  \item Revocable JWT sessions, OpenID Connect single sign-on, versioned migrations with automatic backups,
+        a Postgres copy on Neon for hosts without a disk, and 109 passing Vitest and Supertest tests.
+\end{itemize}
+\vspace{2pt}
+\project{Makewell Agri Equipments -- Client Website}{React, React Router, Vite, Web3Forms}{makewellagriequipments.com}{https://www.makewellagriequipments.com/}
+\begin{itemize}
+  \item Built and redesigned the site of a forged hand tool exporter: a 121-model catalogue with search and filters,
+        a page per tool family and per product, and Custom \& OEM and How to Order pages for importers.
+  \item Prerendered every page with its own SEO tags and structured data; quotes go by email or WhatsApp; custom domain on Vercel.
+\end{itemize}
+\vspace{2pt}
+\project{PublishPro -- MERN Blogging Platform}{React, Node.js, Express 5, MongoDB, Cloudinary}{Source}{https://github.com/Vyom1912/PublishPro-A-Blogging-Platform}
+\begin{itemize}
+  \item JWT access and refresh tokens in httpOnly cookies tied to revocable sessions, with an Axios interceptor that refreshes and replays failed requests.
+  \item Cut the home feed response from 36\,KB to 1.3\,KB with server-side pagination and projection, and the main bundle by about 29\% with code splitting.
+\end{itemize}
+\vspace{2pt}
+\project{URL Shortener}{Node.js, Express 5, MongoDB, EJS, Zod}{Source}{https://github.com/Vyom1912/urlShortener}
+\begin{itemize}
+  \item Per-user link namespaces (/username/code) on a compound unique index, migrated on the live database without breaking shared links.
+  \item Argon2 passwords, email verification, and single-use reset links stored only as SHA-256 hashes.
+\end{itemize}
+\vspace{2pt}
+\project{The Maroons -- Rakhi Store}{React, React Router, Context API, Jest}{Live site}{https://vyom1912.github.io/A-Rakhi-Store/}
+\begin{itemize}
+  \item Mobile-first store for a home business: the whole cart goes to the owner as a ready-written WhatsApp order,
+        with a custom name rakhi builder and a live bead preview; 69 product photos cut from about 180\,MB to 2\,MB.
+\end{itemize}
+
+% ---------- Skills ----------
+\section{Skills}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{Languages}         & JavaScript (ES6+), TypeScript, HTML5, CSS, SQL \\
+  \textbf{Frontend}          & React, React Router, Tailwind CSS, Bootstrap, Vite \\
+  \textbf{Backend}           & Node.js, Express, REST APIs, Server-Sent Events, Web Push, EJS, Zod \\
+  \textbf{Databases}         & MongoDB, Mongoose, PostgreSQL, SQLite, MySQL, Prisma, Drizzle ORM, Firebase \\
+  \textbf{Auth and security} & JWT, httpOnly cookies, bcrypt, Argon2, OpenID Connect, Google sign-in, TOTP, rate limiting \\
+  \textbf{Testing and tools} & Vitest, Supertest, Jest, Git, GitHub, Postman, Lighthouse, Render, Vercel, Figma \\
+\end{tabularx}
+\normalsize
+
+% ---------- Education ----------
+\section{Education}
+\entry{M.E. in Computer Engineering}{2025 -- 2027}{LDRP Institute of Technology and Research \,·\, CGPA 9.15}
+\vspace{3pt}
+\entry{B.E. in Computer Engineering}{2020 -- 2024}{Gujarat Technological University (GECM) \,·\, CGPA 7.91}
+
+\vspace{4pt}
+{\small\textbf{Languages:} English, Gujarati}
+
+\end{document}

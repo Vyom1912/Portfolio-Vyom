@@ -1564,7 +1564,7 @@
         "shortDescription": "An office workspace with projects, tasks, a Kanban board, clients, team chat and direct messages, live updates and phone notifications, and many offices on one installation.",
         "description": [
           "A full stack office workspace built solo with React 19, TypeScript and Express 5. Each project opens into its own workspace (overview, tasks, board, calendar, milestones, deliverables, files, notes, links, chat, team, activity), around a home page, My tasks, clients, team profiles and direct messages with file sharing.",
-          "One installation serves many offices, each with its own data, branding and sign-in link, plus an owner console. Live updates over Server-Sent Events, Web Push notifications, revocable JWT sessions, OpenID Connect sign-on, SQLite with versioned migrations and backups, an optional Postgres copy on Neon, and about 100 Vitest and Supertest tests."
+          "One installation serves many offices, each with its own data, branding and sign-in link, plus an owner console. Live updates over Server-Sent Events, Web Push notifications, revocable JWT sessions, OpenID Connect sign-on, SQLite with versioned migrations and backups, an optional Postgres copy on Neon, and 109 Vitest and Supertest tests."
         ],
         "highlights": [
           "Project workspace with tasks, Kanban board, calendar, milestones and chat",
@@ -1580,7 +1580,7 @@
         "heading": "HandleMyDesk - Office Workspace | React, TypeScript, Express, SQLite",
         "points": [
           "Designed and built a full stack office workspace on my own: per-project workspaces with tasks, Kanban board, calendar, milestones, files and chat, plus clients, team profiles and direct messages with file sharing.",
-          "Built multi-office support with an owner console, live updates over Server-Sent Events, Web Push notifications, revocable JWT sessions, OpenID Connect sign-on, versioned SQLite migrations with automatic backups, and about 100 Vitest and Supertest tests."
+          "Built multi-office support with an owner console, live updates over Server-Sent Events, Web Push notifications, revocable JWT sessions, OpenID Connect sign-on, versioned SQLite migrations with automatic backups, and 109 Vitest and Supertest tests."
         ]
       },
       "links": {

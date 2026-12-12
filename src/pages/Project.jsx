@@ -65,7 +65,7 @@ export default function Project() {
             <dd>{p.host}</dd>
             {p.results && (
               <>
-                <dt className="label">Results</dt>
+                <dt className="label">{p.results.label || "Results"}</dt>
                 <dd>
                   <ul className="results">
                     {p.results.items.map(([name, value]) => (
@@ -80,7 +80,7 @@ export default function Project() {
                     ) : (
                       p.results.source
                     )}
-                    , measured {p.results.measured}
+                    , {p.results.verb || "measured"} {p.results.measured}
                   </p>
                 </dd>
               </>
@@ -101,6 +101,42 @@ export default function Project() {
             <h2>See it in action</h2>
           </div>
           <Showcase project={p} />
+        </section>
+      )}
+
+      {p.build && (
+        <section className="wrap section build">
+          <div className="section-head">
+            <h2>How it's built</h2>
+          </div>
+          <div className="build-grid">
+            <ol className="build-flow" aria-label="The path of one request">
+              {p.build.map((step) => (
+                <Reveal as="li" key={step.layer} className="build-step">
+                  <p className="label">{step.layer}</p>
+                  <h3>{step.name}</h3>
+                  <p className="small">{step.text}</p>
+                </Reveal>
+              ))}
+            </ol>
+            {p.buildNote && <p className="build-note">{p.buildNote}</p>}
+          </div>
+        </section>
+      )}
+
+      {p.problems && (
+        <section className="wrap section">
+          <div className="section-head">
+            <h2>Problems I had to solve</h2>
+          </div>
+          <div className="problems">
+            {p.problems.map((item) => (
+              <Reveal key={item.title} className="problem">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </Reveal>
+            ))}
+          </div>
         </section>
       )}
 

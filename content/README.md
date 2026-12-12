@@ -74,7 +74,17 @@ The originals of my photos are in `content/images/photos/`. `npm run images` cro
 
 The live demo on the project page opens `https://handlemydesk.vercel.app/...?demo=1` in a frame. It works only once the live server has `DEMO_OFFICE=true` and HandleMyDesk allows `https://vyom1912.github.io` in `frame-ancestors` (see HandleMyDesk's DEPLOY.md).
 
-`HandleMyDesk/` is ignored by this repo's git: it has its own repo, secrets and databases.
+`HandleMyDesk/` is ignored by this repo's git: it has its own repo, secrets and databases. The rule in `.gitignore` is `/HandleMyDesk/`, with the leading slash, so it covers only that folder at the top of the repo. Without the slash it also hid `content/images/captured/handlemydesk/` (git on Windows ignores letter case).
+
+### "How it's built", "Problems I had to solve" and the Tests panel
+
+The HandleMyDesk page has three extra parts, all from its entry in `src/data/site.js`. Any project can use them; leave a field out to hide that part.
+
+- `build`: the path of one request, top to bottom (`layer`, `name`, `text`), plus `buildNote` for what goes back out. Shown left to right on wide screens and top to bottom on phones.
+- `problems`: real problems from building it, each with what I did about it (`title`, `text`).
+- `results`: the side panel. `label` names it ("Tests" here, "Results" by default) and `verb` replaces "measured" in the source line.
+
+Every fact in them comes from the HandleMyDesk source, so check them when its code changes: the test count (`npx vitest run` in HandleMyDesk prints it, 109 in December 2026), the number of API endpoints, and how offices, live updates, sessions and the Postgres copy work. The test and endpoint numbers also appear in the page's body text, in `content/projects.json` and in `src/data/archive.json`.
 
 ## Monthly update
 
@@ -88,11 +98,13 @@ The site has details that go stale: client sites change, and the internship keep
    `npm run capture` reads the screens and URLs from `showcase`, so a new screen only needs its entry there. Check the PNGs in `content/images/captured/<folder>/` before building (no pop-ups, nothing half-loaded). If a site adds a new pop-up, add a line for it to `beforeLoad` in `scripts/capture.js`.
 2. **Same project, new features?** Update its `summary`, `body`, `features` and `stack` in `src/data/site.js`, and the matching entry in `content/projects.json` and `scripts/build-archive.cjs` (they feed the archive page and the resume bullets). Numbers like "121 models" appear in the summary, body, features and screen texts.
 3. **HandleMyDesk.** New features since last month? Check `git log` in `HandleMyDesk/`, update its entry in `src/data/site.js` (and `content/projects.json` / `scripts/build-archive.cjs`), and retake its screens as described above.
-4. **Internship.** Update `experience[0]` in `src/data/site.js` (summary, points, stack). Keep client and project names out (company policy): describe work by industry and by stack only. If the job title or dates change, also check the hero "Now" line (`src/components/Hero.jsx`), the first paragraph of `src/pages/About.jsx` and the `/about` description in `pages` (`src/data/site.js`).
-5. **New tools learned?** Add them to `skills` in `src/data/site.js` and, if worth it, to `knowsAbout` in `scripts/prerender.js`. Tools without a logo in `src/components/TechIcon.jsx` show a plain box; add the Simple Icons logo there.
-6. **Proof (optional, real data only).** Each project in `src/data/site.js` can take `results` (measured scores with their source and date, e.g. from pagespeed.web.dev) and `quote` (a client's own words, with their permission); `person` can take `availability` and `codingProfiles`. Empty ones stay hidden. Re-measure `results` each month and update the date, or remove them; never keep old numbers under a new date.
-7. **Resume.** Update the PDF (`public/files/Vyom-Patel-Resume.pdf`) so it matches the site.
-8. `npm run build`, check `/`, `/about/` and the changed `/work/<slug>/` pages with `npm run preview`, then `npm run deploy`.
+4. **Now.** Update `now` in `src/data/site.js` (the "Now" list on About) and its `updated` date. Add what you are learning or building next; delete lines that are no longer true. An empty list hides the section.
+5. **Internship.** Update `experience[0]` in `src/data/site.js` (summary, points, stack). Keep client and project names out (company policy): describe work by industry and by stack only. If the job title or dates change, also check the hero "Now" line (`src/components/Hero.jsx`), the first paragraph of `src/pages/About.jsx` and the `/about` description in `pages` (`src/data/site.js`).
+6. **New tools learned?** Add them to `skills` in `src/data/site.js` and, if worth it, to `knowsAbout` in `scripts/prerender.js`. Tools without a logo in `src/components/TechIcon.jsx` show a plain box; add the Simple Icons logo there.
+7. **Proof (optional, real data only).** Each project in `src/data/site.js` can take `results` (measured scores with their source and date, e.g. from pagespeed.web.dev) and `quote` (a client's own words, with their permission); `person` can take `availability` and `codingProfiles`. Empty ones stay hidden. Re-measure `results` each month and update the date, or remove them; never keep old numbers under a new date.
+   For the client sites: open pagespeed.web.dev, test the home page, keep the **Mobile** tab, and copy the four scores into the commented-out `results` under Makewell (and add the same block to the rakhi store), with this month as `measured`.
+8. **Resume.** The LaTeX source is `content/resume/Vyom-Patel-Resume.tex`. Edit it in Overleaf (upload the file, compiler pdfLaTeX), download the PDF, and save it as both `public/files/Vyom-Patel-Resume.pdf` (the one the site links to) and `content/Vyom-Patel-Resume.pdf`.
+9. `npm run build`, check `/`, `/about/` and the changed `/work/<slug>/` pages with `npm run preview`, then `npm run deploy`.
 
 ## Rebuilding this archive
 

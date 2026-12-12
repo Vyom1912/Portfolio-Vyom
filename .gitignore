@@ -4,3 +4,7 @@ dist-ssr
 
 # Separate project with its own repo, secrets and databases; never commit it here.
 /HandleMyDesk/
+
+# My own resume source has my phone number; keep it off GitHub.
+/resume.tex
+/resume.txt
