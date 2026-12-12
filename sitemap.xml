@@ -1,24 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/</loc><lastmod>2026-11-17</lastmod><priority>1.0</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/portrait-outdoor.webp</image:loc><image:title>Vyom Patel outdoors, arms crossed</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/portrait-sunset.webp</image:loc><image:title>Vyom Patel at sunset in a striped polo, arms crossed</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/portrait-wall.webp</image:loc><image:title>Vyom Patel in a beige t-shirt, arms crossed</image:title></image:image>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/about/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/about/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/portrait-outdoor.webp</image:loc><image:title>Vyom Patel outdoors, arms crossed</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/portrait-sunset.webp</image:loc><image:title>Vyom Patel at sunset in a striped polo, arms crossed</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/portrait-wall.webp</image:loc><image:title>Vyom Patel in a beige t-shirt, arms crossed</image:title></image:image>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/contact/</loc><lastmod>2026-11-17</lastmod><priority>0.6</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/privacy/</loc><lastmod>2026-11-17</lastmod><priority>0.3</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/privacy/</loc><lastmod>2026-12-12</lastmod><priority>0.3</priority>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/terms/</loc><lastmod>2026-11-17</lastmod><priority>0.3</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.3</priority>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/makewell/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/handlemydesk/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-project.webp</image:loc><image:title>HandleMyDesk by Vyom Patel</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-home.webp</image:loc><image:title>HandleMyDesk: Home</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-search.webp</image:loc><image:title>HandleMyDesk: Quick search</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-shortcuts.webp</image:loc><image:title>HandleMyDesk: Keyboard shortcuts</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-mytasks.webp</image:loc><image:title>HandleMyDesk: My tasks</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-notifications.webp</image:loc><image:title>HandleMyDesk: Notifications</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-projects.webp</image:loc><image:title>HandleMyDesk: All projects</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-newproject.webp</image:loc><image:title>HandleMyDesk: New project</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-project.webp</image:loc><image:title>HandleMyDesk: Project overview</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-tasks.webp</image:loc><image:title>HandleMyDesk: Tasks</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-task.webp</image:loc><image:title>HandleMyDesk: Task details</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-board.webp</image:loc><image:title>HandleMyDesk: Board</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-calendar.webp</image:loc><image:title>HandleMyDesk: Calendar</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-milestones.webp</image:loc><image:title>HandleMyDesk: Milestones</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-deliverables.webp</image:loc><image:title>HandleMyDesk: Deliverables</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-report.webp</image:loc><image:title>HandleMyDesk: Client summary</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-files.webp</image:loc><image:title>HandleMyDesk: Files</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-notes.webp</image:loc><image:title>HandleMyDesk: Notes</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-links.webp</image:loc><image:title>HandleMyDesk: Links</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-activity.webp</image:loc><image:title>HandleMyDesk: Activity</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-settings.webp</image:loc><image:title>HandleMyDesk: Project settings</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-chat.webp</image:loc><image:title>HandleMyDesk: Project chat</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-messages.webp</image:loc><image:title>HandleMyDesk: Direct messages</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-people.webp</image:loc><image:title>HandleMyDesk: Team</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-profile.webp</image:loc><image:title>HandleMyDesk: Member profiles</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-account.webp</image:loc><image:title>HandleMyDesk: Account</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-clients.webp</image:loc><image:title>HandleMyDesk: Clients</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-admin.webp</image:loc><image:title>HandleMyDesk: Branding</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-defaults.webp</image:loc><image:title>HandleMyDesk: Office defaults</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-templates.webp</image:loc><image:title>HandleMyDesk: Templates and sign-in</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-data.webp</image:loc><image:title>HandleMyDesk: Data, backups and audit</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-signin.webp</image:loc><image:title>HandleMyDesk: Sign in</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-owner.webp</image:loc><image:title>HandleMyDesk: Owner console</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-problems.webp</image:loc><image:title>HandleMyDesk: Problem reports</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-ownerlog.webp</image:loc><image:title>HandleMyDesk: Owner log</image:title></image:image>
+    <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/handlemydesk-dark.webp</image:loc><image:title>HandleMyDesk: Dark theme</image:title></image:image>
+  </url>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/makewell/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/makewell-home.webp</image:loc><image:title>Makewell Agri Equipments by Vyom Patel</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/makewell-home.webp</image:loc><image:title>Makewell Agri Equipments: Home</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/makewell-about.webp</image:loc><image:title>Makewell Agri Equipments: About</image:title></image:image>
@@ -31,7 +69,7 @@
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/makewell-how-to-order.webp</image:loc><image:title>Makewell Agri Equipments: How to order</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/makewell-contact.webp</image:loc><image:title>Makewell Agri Equipments: Quote form</image:title></image:image>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/rakhi-store/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/rakhi-store/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/rakhi-store.webp</image:loc><image:title>The Maroons: A Rakhi Store by Vyom Patel</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/rakhi-store-home.webp</image:loc><image:title>The Maroons: A Rakhi Store: Shop</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/rakhi-store-category.webp</image:loc><image:title>The Maroons: A Rakhi Store: Shop by type</image:title></image:image>
@@ -43,7 +81,7 @@
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/rakhi-store-terms.webp</image:loc><image:title>The Maroons: A Rakhi Store: Order terms</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/rakhi-store-contact.webp</image:loc><image:title>The Maroons: A Rakhi Store: Contact</image:title></image:image>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/publishpro/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/publishpro/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/publishpro.webp</image:loc><image:title>PublishPro by Vyom Patel</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/publishpro-home.webp</image:loc><image:title>PublishPro: The feed</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/publishpro-post.webp</image:loc><image:title>PublishPro: Reading a post</image:title></image:image>
@@ -54,7 +92,7 @@
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/publishpro-login.webp</image:loc><image:title>PublishPro: Log in</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/publishpro-forgot-password.webp</image:loc><image:title>PublishPro: Forgot password</image:title></image:image>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/url-shortener/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/url-shortener/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/url-shortener.webp</image:loc><image:title>URL Shortener by Vyom Patel</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/url-shortener-dashboard.webp</image:loc><image:title>URL Shortener: Your links</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/url-shortener-not-found.webp</image:loc><image:title>URL Shortener: Missing links</image:title></image:image>
@@ -62,7 +100,7 @@
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/url-shortener-login.webp</image:loc><image:title>URL Shortener: Log in</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/url-shortener-reset-password.webp</image:loc><image:title>URL Shortener: Forgot password</image:title></image:image>
   </url>
-  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/foodzing/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority>
+  <url><loc>https://vyom1912.github.io/Portfolio-Vyom/work/foodzing/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/foodzing.webp</image:loc><image:title>FoodZing by Vyom Patel</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/foodzing-home.webp</image:loc><image:title>FoodZing: Home</image:title></image:image>
     <image:image><image:loc>https://vyom1912.github.io/Portfolio-Vyom/images/gallery/foodzing-why.webp</image:loc><image:title>FoodZing: Why FoodZing</image:title></image:image>
